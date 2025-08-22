@@ -1,0 +1,358 @@
+{
+	"info": {
+		"_postman_id": "a90dfcca-8b6f-4d2a-8ce8-1427df599fc4",
+		"name": "rahane-project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "23622207"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"abcmail@gmail.com\", \r\n    \"password\":\"admin123\", \r\n    \"role\":\"ADMIN\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/auth/register",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"abcmail@gmail.com\", \r\n    \"password\":\"admin123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/auth/login",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "content",
+			"item": [
+				{
+					"name": "post content",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGE4OWIzMGYzM2Q2MGQxNjYyZmU3NDYiLCJlbWFpbCI6ImFiY21haWxAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU1ODgwMjkwLCJleHAiOjE3NTU5NjY2OTB9.hsIpKbGhzveN5AtcEKqdJ8vYwB3lcSo6ahLurIQs3EY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\":\"Testing title\", \r\n    \"body\":\"Testing body\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/content/posts",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"content",
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update content",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGE4OWIzMGYzM2Q2MGQxNjYyZmU3NDYiLCJlbWFpbCI6ImFiY21haWxAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU1ODgwMjkwLCJleHAiOjE3NTU5NjY2OTB9.hsIpKbGhzveN5AtcEKqdJ8vYwB3lcSo6ahLurIQs3EY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\":\"Testing title new\" \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/content/posts/:id",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"content",
+								"posts",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete content",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/content/posts/:id",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"content",
+								"posts",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get content",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGE4OWIzMGYzM2Q2MGQxNjYyZmU3NDYiLCJlbWFpbCI6ImFiY21haWxAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU1ODgwMjkwLCJleHAiOjE3NTU5NjY2OTB9.hsIpKbGhzveN5AtcEKqdJ8vYwB3lcSo6ahLurIQs3EY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/content/posts",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"content",
+								"posts"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "get all users",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGE4OWIzMGYzM2Q2MGQxNjYyZmU3NDYiLCJlbWFpbCI6ImFiY21haWxAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU1ODgwMjkwLCJleHAiOjE3NTU5NjY2OTB9.hsIpKbGhzveN5AtcEKqdJ8vYwB3lcSo6ahLurIQs3EY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/users",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update user role",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"role\":\"VIEWER\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/users/:id/role",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"users",
+								":id",
+								"role"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete user",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/users/:id",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"users",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "logs",
+			"item": [
+				{
+					"name": "get logs",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OGE4OWIzMGYzM2Q2MGQxNjYyZmU3NDYiLCJlbWFpbCI6ImFiY21haWxAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU1ODgwMjkwLCJleHAiOjE3NTU5NjY2OTB9.hsIpKbGhzveN5AtcEKqdJ8vYwB3lcSo6ahLurIQs3EY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{localhost_uri}}:{{port}}/logs",
+							"host": [
+								"{{localhost_uri}}"
+							],
+							"port": "{{port}}",
+							"path": [
+								"logs"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "chech-health",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{localhost_uri}}:{{port}}/health",
+					"host": [
+						"{{localhost_uri}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
