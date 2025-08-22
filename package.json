@@ -1,0 +1,7 @@
+{
+    "name": "rahane-dashboard",
+    "private": true,
+    "workspaces": [
+        "apps/*"
+    ]
+}
